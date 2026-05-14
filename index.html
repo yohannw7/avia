@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перелётов — Частные авиарейсы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #07142a;
+  --navy2: #0d2044;
+  --blue: #1a3a6b;
+  --mid: #2155a3;
+  --accent: #4a8fe8;
+  --sky: #a8cbf5;
+  --white: #f4f8ff;
+  --muted: rgba(168,203,245,0.55);
+  --border: rgba(74,143,232,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: rgba(7,20,42,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; letter-spacing: 2px;
+  color: var(--white); text-decoration: none;
+}
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 400; color: var(--muted); text-decoration: none; letter-spacing: 0.5px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  padding: 9px 22px; border-radius: 4px;
+  background: var(--accent); color: var(--navy);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  letter-spacing: 0.3px; transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.88; }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 140px 48px 80px;
+  position: relative; overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,58,107,0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(74,143,232,0.15) 0%, transparent 60%),
+    linear-gradient(160deg, #07142a 0%, #0d2044 50%, #07142a 100%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.07;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-plane {
+  position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+  font-size: 280px; opacity: 0.04; z-index: 0;
+  animation: float 8s ease-in-out infinite;
+  user-select: none;
+}
+@keyframes float { 0%,100%{transform:translateY(-50%) rotate(-5deg)} 50%{transform:translateY(-54%) rotate(-3deg)} }
+
+.hero-content { position: relative; z-index: 1; max-width: 740px; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 24px;
+  padding: 6px 14px; border: 1px solid rgba(74,143,232,0.3); border-radius: 2px;
+  animation: fadeUp 0.7s ease both;
+}
+.hero-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 300; line-height: 1.08;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title em { font-style: italic; color: var(--sky); }
+.hero-title strong { font-weight: 600; }
+
+.hero-sub {
+  font-size: 17px; font-weight: 300; color: var(--muted);
+  line-height: 1.7; max-width: 520px; margin-bottom: 44px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary {
+  padding: 15px 34px; border-radius: 4px;
+  background: var(--accent); color: var(--navy);
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  letter-spacing: 0.3px; transition: all 0.2s; cursor: pointer; border: none;
+}
+.btn-primary:hover { background: #6aa8f0; transform: translateY(-1px); }
+.btn-outline {
+  padding: 15px 34px; border-radius: 4px;
+  border: 1px solid var(--border); color: var(--white);
+  font-size: 14px; font-weight: 400; text-decoration: none;
+  letter-spacing: 0.3px; transition: all 0.2s; background: transparent; cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-stats {
+  position: absolute; bottom: 48px; left: 48px; right: 48px; z-index: 1;
+  display: flex; gap: 0; border-top: 1px solid var(--border); padding-top: 32px;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.stat { flex: 1; padding-right: 32px; }
+.stat + .stat { padding-left: 32px; border-left: 1px solid var(--border); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 600; color: var(--white); line-height: 1;
+}
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.3px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── USP ── */
+.usp {
+  padding: 100px 48px;
+  background: var(--navy2);
+  position: relative;
+}
+.usp::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.15;
+  max-width: 560px; margin-bottom: 64px;
+}
+.section-title em { font-style: italic; color: var(--sky); }
+
+.usp-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+
+.usp-card {
+  padding: 40px 36px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+  position: relative; overflow: hidden;
+}
+.usp-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.usp-card:hover { background: rgba(74,143,232,0.06); border-color: rgba(74,143,232,0.35); }
+.usp-card:hover::after { transform: scaleX(1); }
+
+.usp-icon { font-size: 32px; margin-bottom: 20px; display: block; }
+.usp-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; margin-bottom: 12px;
+}
+.usp-card p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+/* ── How ── */
+.how {
+  padding: 100px 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.how-steps { display: flex; flex-direction: column; gap: 0; }
+.how-step {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 28px 0; border-bottom: 1px solid var(--border);
+  transition: padding-left 0.3s;
+}
+.how-step:hover { padding-left: 8px; }
+.how-step:last-child { border-bottom: none; }
+.step-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 300; color: rgba(74,143,232,0.25);
+  line-height: 1; flex-shrink: 0; width: 48px;
+}
+.step-body h4 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+.step-body p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+.how-visual {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 48px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.how-visual::before {
+  content: '✈'; font-size: 160px; opacity: 0.05;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-20deg);
+}
+.price-card {
+  background: var(--navy); border: 1px solid var(--border);
+  border-radius: 6px; padding: 28px; margin-bottom: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.price-route { font-size: 15px; font-weight: 500; }
+.price-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.price-val { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--accent); }
+
+/* ── Quiz ── */
+.quiz-section {
+  padding: 100px 48px;
+  background: var(--navy2);
+  position: relative;
+}
+.quiz-section::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.quiz-wrap {
+  max-width: 720px; margin: 0 auto;
+}
+
+.quiz-progress-bar {
+  height: 2px; background: rgba(74,143,232,0.15);
+  border-radius: 2px; margin-bottom: 48px; overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%; background: var(--accent);
+  border-radius: 2px; transition: width 0.4s ease;
+  width: 25%;
+}
+
+.quiz-step { display: none; }
+.quiz-step.active { display: block; animation: fadeUp 0.4s ease both; }
+
+.quiz-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3vw, 36px); font-weight: 300;
+  margin-bottom: 8px; line-height: 1.2;
+}
+.quiz-hint { font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+
+.quiz-options {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  margin-bottom: 36px;
+}
+.quiz-opt {
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.02);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px; font-weight: 400;
+  cursor: pointer; transition: all 0.2s; text-align: left;
+  display: flex; align-items: center; gap: 12px;
+}
+.quiz-opt .opt-icon { font-size: 20px; }
+.quiz-opt .opt-text { flex: 1; }
+.quiz-opt .opt-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.quiz-opt:hover { border-color: var(--accent); background: rgba(74,143,232,0.08); }
+.quiz-opt.selected { border-color: var(--accent); background: rgba(74,143,232,0.14); }
+
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; }
+.quiz-step-label { font-size: 12px; color: var(--muted); }
+
+/* Result */
+.quiz-result {
+  display: none; text-align: center;
+  animation: fadeUp 0.5s ease both;
+}
+.quiz-result.active { display: block; }
+.result-icon { font-size: 56px; margin-bottom: 24px; }
+.result-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 300; margin-bottom: 16px;
+}
+.result-title em { font-style: italic; color: var(--sky); }
+.result-sub { font-size: 15px; color: var(--muted); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; }
+.result-form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: 0 auto; }
+.form-input {
+  padding: 14px 18px; border-radius: 4px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  color: var(--white); font-family: 'Outfit', sans-serif; font-size: 14px;
+  transition: border-color 0.2s;
+}
+.form-input::placeholder { color: var(--muted); }
+.form-input:focus { outline: none; border-color: var(--accent); }
+
+/* ── Footer ── */
+footer {
+  padding: 48px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer .logo { font-size: 18px; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-copy { font-size: 12px; color: var(--muted); }
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-stats { left: 20px; right: 20px; bottom: 24px; flex-wrap: wrap; gap: 20px; }
+  .stat { padding: 0; border: none !important; }
+  .usp { padding: 60px 20px; }
+  .usp-grid { grid-template-columns: 1fr; }
+  .how { padding: 60px 20px; grid-template-columns: 1fr; }
+  .how-visual { display: none; }
+  .quiz-section { padding: 60px 20px; }
+  .quiz-options { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="logo">ПЕРЕЛЁТОВ<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#usp">Преимущества</a></li>
+    <li><a href="#how">Как это работает</a></li>
+    <li><a href="#quiz">Рассчитать рейс</a></li>
+  </ul>
+  <a href="#quiz" class="nav-cta">Получить расчёт</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-plane">✈</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Частные авиарейсы по всему миру</div>
+    <h1 class="hero-title">
+      Летите <em>туда,</em><br>
+      где вас <strong>ждут.</strong><br>
+      Без очередей.
+    </h1>
+    <p class="hero-sub">
+      Чартерные рейсы на любое направление за 4 часа до вылета.
+      Ваш борт — ваше расписание. Никаких компромиссов.
+    </p>
+    <div class="hero-actions">
+      <a href="#quiz" class="btn-primary">Рассчитать стоимость рейса →</a>
+      <a href="#how" class="btn-outline">Как это работает</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4 ч</div>
+      <div class="stat-label">Минимальное время до вылета</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Направлений по всему миру</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12 лет</div>
+      <div class="stat-label">На рынке частной авиации</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Инцидентов за всё время работы</div>
+    </div>
+  </div>
+</section>
+
+<!-- USP -->
+<section class="usp" id="usp">
+  <div class="section-label">Почему Перелётов</div>
+  <h2 class="section-title">Всё, что нужно для идеального <em>перелёта</em></h2>
+
+  <div class="usp-grid">
+    <div class="usp-card">
+      <span class="usp-icon">⚡</span>
+      <h3>Вылет за 4 часа</h3>
+      <p>Подаём борт в любой аэропорт в течение 4 часов после вашего запроса. Никаких переносов, никаких ожиданий у стойки.</p>
+    </div>
+    <div class="usp-card">
+      <span class="usp-icon">🌍</span>
+      <h3>200+ направлений</h3>
+      <p>Европа, Азия, Ближний Восток, СНГ — куда угодно. Посадка в аэропортах, закрытых для коммерческих рейсов.</p>
+    </div>
+    <div class="usp-card">
+      <span class="usp-icon">✦</span>
+      <h3>Цена без сюрпризов</h3>
+      <p>Называем итоговую стоимость с первого звонка. Никаких топливных сборов «сверху» и скрытых комиссий.</p>
+    </div>
+    <div class="usp-card">
+      <span class="usp-icon">🛡</span>
+      <h3>Безопасность — всегда</h3>
+      <p>Флот сертифицирован по стандарту IOSA. Экипажи с налётом от 5 000 часов. Техобслуживание по регламенту производителя.</p>
+    </div>
+    <div class="usp-card">
+      <span class="usp-icon">🎯</span>
+      <h3>Персональный менеджер</h3>
+      <p>Один человек ведёт вас от запроса до трапа. Доступен 24/7, знает ваши предпочтения, решает любые вопросы.</p>
+    </div>
+    <div class="usp-card">
+      <span class="usp-icon">🍽</span>
+      <h3>Кейтеринг на борту</h3>
+      <p>Меню по вашему выбору от ресторанов-партнёров. Особые диеты, детское питание, алкоголь — всё по запросу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how" id="how">
+  <div>
+    <div class="section-label">Как это работает</div>
+    <h2 class="section-title">От запроса до <em>взлёта</em> — четыре шага</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-n">01</div>
+        <div class="step-body">
+          <h4>Оставьте заявку</h4>
+          <p>Заполните квиз ниже или позвоните нам. Укажите маршрут, дату и количество пассажиров.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="step-n">02</div>
+        <div class="step-body">
+          <h4>Получите расчёт</h4>
+          <p>В течение 15 минут менеджер пришлёт 2–3 варианта воздушных судов с ценами.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="step-n">03</div>
+        <div class="step-body">
+          <h4>Подтвердите рейс</h4>
+          <p>Выберите подходящий вариант, подпишите договор онлайн и внесите оплату.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="step-n">04</div>
+        <div class="step-body">
+          <h4>Летите</h4>
+          <p>VIP-зал, трап у терминала, борт готов. Без очередей, без досмотра общего потока.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-visual">
+    <div class="price-card">
+      <div>
+        <div class="price-route">Москва → Дубай</div>
+        <div class="price-sub">Cessna Citation XLS · 8 мест · 6ч 20м</div>
+      </div>
+      <div class="price-val">от $18 400</div>
+    </div>
+    <div class="price-card">
+      <div>
+        <div class="price-route">Москва → Лондон</div>
+        <div class="price-sub">Gulfstream G550 · 14 мест · 4ч 05м</div>
+      </div>
+      <div class="price-val">от $24 900</div>
+    </div>
+    <div class="price-card">
+      <div>
+        <div class="price-route">Сочи → Стамбул</div>
+        <div class="price-sub">Hawker 850XP · 8 мест · 2ч 15м</div>
+      </div>
+      <div class="price-val">от $9 200</div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:16px;">* Примерные цены. Точная стоимость — после расчёта.</p>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-wrap">
+    <div class="section-label">Квиз</div>
+    <h2 class="section-title" style="margin-bottom:40px">Рассчитайте стоимость <em>вашего рейса</em></h2>
+
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="qpfill"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="quiz-step active" id="qs1">
+      <div class="quiz-q">Куда вы планируете лететь?</div>
+      <div class="quiz-hint">Выберите направление или ближайшее к нему</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="selectOpt(this,'dir','Россия / СНГ')">
+          <span class="opt-icon">🇷🇺</span>
+          <div class="opt-text">Россия / СНГ<div class="opt-sub">Внутренние рейсы</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'dir','Европа')">
+          <span class="opt-icon">🇪🇺</span>
+          <div class="opt-text">Европа<div class="opt-sub">Италия, Франция, Германия...</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'dir','Ближний Восток')">
+          <span class="opt-icon">🌙</span>
+          <div class="opt-text">Ближний Восток<div class="opt-sub">ОАЭ, Саудовская Аравия...</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'dir','Азия / другое')">
+          <span class="opt-icon">🌏</span>
+          <div class="opt-text">Азия / другое<div class="opt-sub">Весь остальной мир</div></div>
+        </button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-step-label">Шаг 1 из 4</span>
+        <button class="btn-primary" onclick="nextStep(2)">Далее →</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="quiz-step" id="qs2">
+      <div class="quiz-q">Сколько пассажиров полетит?</div>
+      <div class="quiz-hint">Включая вас</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="selectOpt(this,'pax','1–4 человека')">
+          <span class="opt-icon">👤</span>
+          <div class="opt-text">1–4 человека<div class="opt-sub">Лёгкий джет</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'pax','5–8 человек')">
+          <span class="opt-icon">👥</span>
+          <div class="opt-text">5–8 человек<div class="opt-sub">Средний джет</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'pax','9–14 человек')">
+          <span class="opt-icon">🏢</span>
+          <div class="opt-text">9–14 человек<div class="opt-sub">Тяжёлый джет</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'pax','15+ человек')">
+          <span class="opt-icon">✈</span>
+          <div class="opt-text">15+ человек<div class="opt-sub">Бизнес-авиалайнер</div></div>
+        </button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-step-label">Шаг 2 из 4</span>
+        <div style="display:flex;gap:10px">
+          <button class="btn-outline" onclick="prevStep(1)">← Назад</button>
+          <button class="btn-primary" onclick="nextStep(3)">Далее →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="quiz-step" id="qs3">
+      <div class="quiz-q">Цель поездки?</div>
+      <div class="quiz-hint">Подберём оптимальный тип воздушного судна</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="selectOpt(this,'goal','Деловая поездка')">
+          <span class="opt-icon">💼</span>
+          <div class="opt-text">Деловая поездка<div class="opt-sub">Встречи, конференции</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'goal','Отдых / туризм')">
+          <span class="opt-icon">🏖</span>
+          <div class="opt-text">Отдых / туризм<div class="opt-sub">Семья, отпуск</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'goal','Медицинский перелёт')">
+          <span class="opt-icon">🏥</span>
+          <div class="opt-text">Медицинский перелёт<div class="opt-sub">Срочно, со специалистами</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'goal','Перелёт группой')">
+          <span class="opt-icon">🎉</span>
+          <div class="opt-text">Перелёт группой<div class="opt-sub">Корпоратив, мероприятие</div></div>
+        </button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-step-label">Шаг 3 из 4</span>
+        <div style="display:flex;gap:10px">
+          <button class="btn-outline" onclick="prevStep(2)">← Назад</button>
+          <button class="btn-primary" onclick="nextStep(4)">Далее →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="quiz-step" id="qs4">
+      <div class="quiz-q">Когда планируете вылет?</div>
+      <div class="quiz-hint">Укажите примерные сроки</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="selectOpt(this,'time','В течение 24 часов')">
+          <span class="opt-icon">⚡</span>
+          <div class="opt-text">В течение 24 часов<div class="opt-sub">Срочный вылет</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'time','В течение недели')">
+          <span class="opt-icon">📅</span>
+          <div class="opt-text">В течение недели<div class="opt-sub">Есть время выбрать</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'time','Через месяц и позже')">
+          <span class="opt-icon">🗓</span>
+          <div class="opt-text">Через месяц и позже<div class="opt-sub">Планирую заранее</div></div>
+        </button>
+        <button class="quiz-opt" onclick="selectOpt(this,'time','Дата не определена')">
+          <span class="opt-icon">🤔</span>
+          <div class="opt-text">Дата не определена<div class="opt-sub">Просто узнаю цену</div></div>
+        </button>
+      </div>
+      <div class="quiz-nav">
+        <span class="quiz-step-label">Шаг 4 из 4</span>
+        <div style="display:flex;gap:10px">
+          <button class="btn-outline" onclick="prevStep(3)">← Назад</button>
+          <button class="btn-primary" onclick="showResult()">Получить расчёт →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="quiz-result" id="qresult">
+      <div class="result-icon">✈️</div>
+      <h3 class="result-title">Отлично! Мы готовы <em>рассчитать</em> ваш рейс</h3>
+      <p class="result-sub">Оставьте контакт — менеджер свяжется в течение 15 минут и пришлёт варианты с ценами</p>
+      <div class="result-form">
+        <input class="form-input" type="text" placeholder="Ваше имя">
+        <input class="form-input" type="tel" placeholder="Телефон или WhatsApp">
+        <button class="btn-primary" onclick="submitForm()" style="padding:15px">Получить расчёт бесплатно</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:4px;text-align:center">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <a href="#" class="logo">ПЕРЕЛЁТОВ<span style="color:var(--accent)">.</span></a>
+  <div class="footer-links">
+    <a href="#">О компании</a>
+    <a href="#">Флот</a>
+    <a href="#">Контакты</a>
+    <a href="#">Политика конфиденциальности</a>
+  </div>
+  <div class="footer-copy">© 2025 Перелётов. Все права защищены.</div>
+</footer>
+
+<script>
+const answers = {};
+
+function selectOpt(el, key, val) {
+  const parent = el.closest('.quiz-options');
+  parent.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[key] = val;
+}
+
+function nextStep(n) {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('qs' + n).classList.add('active');
+  document.getElementById('qpfill').style.width = (n * 25) + '%';
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function prevStep(n) { nextStep(n); }
+
+function showResult() {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('qresult').classList.add('active');
+  document.getElementById('qpfill').style.width = '100%';
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function submitForm() {
+  const btn = event.target;
+  btn.textContent = '✓ Заявка отправлена! Ждите звонка.';
+  btn.style.background = '#2a7d4f';
+  btn.style.borderColor = '#2a7d4f';
+  btn.disabled = true;
+}
+
+// Smooth nav highlight
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--white)' : '';
+  });
+});
+</script>
+</body>
+</html>
